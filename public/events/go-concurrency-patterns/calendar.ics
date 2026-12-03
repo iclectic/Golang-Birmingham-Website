@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Golang Birmingham//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:go-concurrency-patterns@golangbirmingham.com
+DTSTAMP:20261203T121958Z
+DTSTART:20261015T173000Z
+DTEND:20261015T193000Z
+SUMMARY:Advanced Concurrency Patterns in Go
+DESCRIPTION:Pipelines\, fan-out/fan-in\, errgroup and context cancellation:
+  concurrency patterns that hold up in production.\n\nSpeakers:\n- Mike Joh
+ nson (Staff Software Engineer)\, CloudScale Inc\n\nhttps://golangbirmingha
+ m.com/events/go-concurrency-patterns
+LOCATION:Birmingham Innovation Centre\, Newhall Street\, Birmingham B3 1SB
+URL:https://golangbirmingham.com/events/go-concurrency-patterns
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

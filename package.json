@@ -1,0 +1,16 @@
+{
+  "name": "golang-birmingham-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Golang Birmingham website, prepared for Hostinger.",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "build": "node -e \"const fs=require('fs'); if(!fs.existsSync('public/index.html')){console.error('public/index.html is missing'); process.exit(1)}; console.log('public/ is ready');\""
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

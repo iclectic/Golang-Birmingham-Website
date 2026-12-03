@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://golangbirmingham.com/sitemap.xml
