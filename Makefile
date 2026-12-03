@@ -1,4 +1,4 @@
-.PHONY: help build run test test-race vet fmt clean docker-build docker-run docker-stop lint install
+.PHONY: help build run test test-race vet fmt clean docker-build docker-run docker-stop lint install export
 
 # Default target
 help:
@@ -7,6 +7,7 @@ help:
 	@echo "Development:"
 	@echo "  make run        Run the development server"
 	@echo "  make build      Build the application"
+	@echo "  make export     Write the static site into public/"
 	@echo "  make test       Run tests"
 	@echo "  make test-race  Run tests with race detection"
 	@echo "  make vet        Run go vet"
@@ -30,6 +31,10 @@ run:
 build:
 	@echo "Building application..."
 	go build -o bin/web ./cmd/web
+
+export:
+	@echo "Writing the static site into public/..."
+	go run ./cmd/export
 
 test:
 	@echo "Running tests..."

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Golang Birmingham//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:new-year-lightning-talks@golangbirmingham.com
+DTSTAMP:20261203T121958Z
+DTSTART:20270128T183000Z
+DTEND:20270128T203000Z
+SUMMARY:New Year Lightning Talks
+DESCRIPTION:Five-minute talks from the community on anything Go. A perfect 
+ first talk\, so put your name down!\n\nhttps://golangbirmingham.com/events
+ /new-year-lightning-talks
+LOCATION:Birmingham Tech Hub\, Colmore Row\, Birmingham B3 2BJ
+URL:https://golangbirmingham.com/events/new-year-lightning-talks
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

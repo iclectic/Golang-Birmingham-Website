@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Golang Birmingham//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:go-microservices-workshop@golangbirmingham.com
+DTSTAMP:20261203T121958Z
+DTSTART:20261126T183000Z
+DTEND:20261126T210000Z
+SUMMARY:Building Microservices with Go
+DESCRIPTION:A hands-on evening designing\, building and observing a small s
+ et of Go microservices. Bring a laptop.\n\nSpeakers:\n- Sarah Chen (Senior
+  Software Engineer)\, TechCorp Solutions\n\nhttps://golangbirmingham.com/e
+ vents/go-microservices-workshop
+LOCATION:Birmingham Tech Hub\, Colmore Row\, Birmingham B3 2BJ
+URL:https://golangbirmingham.com/events/go-microservices-workshop
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

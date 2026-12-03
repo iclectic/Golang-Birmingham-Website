@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Effective Testing Strategies for Go Applications | Golang Birmingham</title>
+    <meta name="description" content="Table-driven tests, fuzzing, golden files and testcontainers: a practical tour of testing real-world Go services.">
+    <link rel="canonical" href="https://golangbirmingham.com/events/go-testing-strategies">
+    <meta name="theme-color" content="#00add8">
+
+    <meta property="og:site_name" content="Golang Birmingham">
+    <meta property="og:title" content="Effective Testing Strategies for Go Applications | Golang Birmingham">
+    <meta property="og:description" content="Table-driven tests, fuzzing, golden files and testcontainers: a practical tour of testing real-world Go services.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://golangbirmingham.com/events/go-testing-strategies">
+    <meta property="og:image" content="https://golangbirmingham.com/static/images/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/static/images/favicon.svg?v=98d18e3f" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Work+Sans:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="/static/css/style.css?v=292a0912">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","description":"Table-driven tests, fuzzing, golden files and testcontainers: a practical tour of testing real-world Go services.","endDate":"2026-06-18T20:30:00+01:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","isAccessibleForFree":true,"location":{"@type":"Place","address":"Colmore Row, Birmingham B3 2BJ","name":"Birmingham Tech Campus"},"name":"Effective Testing Strategies for Go Applications","organizer":{"@type":"Organization","name":"Golang Birmingham","url":"https://golangbirmingham.com"},"performer":[{"@type":"Person","name":"Alex Rodriguez"}],"startDate":"2026-06-18T18:30:00+01:00","url":"https://golangbirmingham.com/events/go-testing-strategies"}</script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a href="/" class="brand" aria-label="Golang Birmingham home">
+            <img src="/static/images/gopher-head.svg?v=98d18e3f" alt="" class="brand__mark" width="40" height="40">
+            <span class="brand__text"><strong>Golang</strong> Birmingham</span>
+        </a>
+
+        <nav class="nav" aria-label="Main">
+            <ul class="nav__list">
+<li><a href="https://www.meetup.com/golang-birmingham/" class="nav__link" target="_blank" rel="noopener">Events <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li>
+<li><a href="/speaking" class="nav__link">Speaking</a></li>
+<li><a href="/sponsors" class="nav__link">Sponsors</a></li>
+<li><a href="/organisers" class="nav__link">Organisers</a></li>
+<li><a href="/code-of-conduct" class="nav__link">Code of Conduct</a></li>
+</ul>
+            <a href="https://www.meetup.com/golang-birmingham/" class="button button--primary button--small" target="_blank" rel="noopener">
+                Join on Meetup <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+            </a>
+        </nav>
+
+        <details class="mobile-nav">
+            <summary class="mobile-nav__toggle" aria-label="Menu">
+                <span class="mobile-nav__bars" aria-hidden="true"></span>
+            </summary>
+            <div class="mobile-nav__panel">
+                <nav aria-label="Mobile">
+                    <ul class="mobile-nav__list">
+                        <li><a href="/" class="nav__link">Home</a></li>
+                        
+<li><a href="https://www.meetup.com/golang-birmingham/" class="nav__link" target="_blank" rel="noopener">Events <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li>
+<li><a href="/speaking" class="nav__link">Speaking</a></li>
+<li><a href="/sponsors" class="nav__link">Sponsors</a></li>
+<li><a href="/organisers" class="nav__link">Organisers</a></li>
+<li><a href="/code-of-conduct" class="nav__link">Code of Conduct</a></li>
+
+                    </ul>
+                </nav>
+                <a href="https://www.meetup.com/golang-birmingham/" class="button button--primary button--block" target="_blank" rel="noopener">
+                    Join on Meetup <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+                </a>
+            </div>
+        </details>
+    </div>
+</header>
+
+    <main id="main">
+        
+
+<section class="page-hero page-hero--event">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/events">Events</a> <span aria-hidden="true">/</span> <span aria-current="page">Effective Testing Strategies for Go Applications</span></nav>
+        <p class="eyebrow">Past event</p>
+        <h1 class="page-hero__title">Effective Testing Strategies for Go Applications</h1>
+        <p class="page-hero__lead">Table-driven tests, fuzzing, golden files and testcontainers: a practical tour of testing real-world Go services.</p>
+        <ul class="tags"><li class="tag">testing</li><li class="tag">fuzzing</li><li class="tag">ci</li></ul>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container detail">
+        <aside class="detail__card" aria-label="Event information">
+            <dl class="facts">
+                <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Date</dt><dd><time datetime="2026-06-18T18:30:00&#43;01:00">Thursday 18 June 2026</time></dd></div>
+                <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Time</dt><dd>18:30–20:30 (UK time)</dd></div>
+                <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Venue</dt><dd>Birmingham Tech Campus<br><span class="muted">Colmore Row, Birmingham B3 2BJ</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Birmingham&#43;Tech&#43;Campus%2C&#43;Colmore&#43;Row%2C&#43;Birmingham&#43;B3&#43;2BJ" target="_blank" rel="noopener" class="text-link">Open in Maps <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></dd></div>
+            </dl>
+            <div class="detail__actions">
+                
+                    
+                    
+                    <p class="muted">This event has finished. See <a href="/events">upcoming events</a>.</p>
+                
+            </div>
+        </aside>
+
+        <article class="detail__main">
+            <h2 class="detail__heading">About this event</h2>
+            <div class="prose"><p>Go ships with a brilliant testing toolkit, but knowing which technique to reach for is half the battle.</p><p>Alex walks through the patterns his team uses to keep a large Go codebase fast to change and safe to deploy:</p><ul><li>Table-driven tests and subtests that read like documentation</li><li>Native fuzzing with go test -fuzz</li><li>Golden files for complex output</li><li>Integration tests against real databases with testcontainers</li><li>Keeping CI fast as the suite grows</li></ul><p>Pizza and drinks from 18:30, talk starts at 19:00.</p></div>
+
+            
+            <h2 class="detail__heading">Speaker</h2>
+            <div class="stack">
+                
+                <div class="person person--row">
+                    
+<span class="avatar avatar--initials" aria-hidden="true">AR</span>
+
+                    <div>
+                        <h3 class="person__name">Alex Rodriguez</h3>
+                        <p class="person__role">Senior QA Engineer, QualityFirst Solutions</p>
+                        <p>Alex is a Senior QA Engineer with extensive experience in test automation and quality assurance. He has been working with Go testing tools for 4 years and is passionate about promoting testing best practices. Alex regularly speaks at testing conferences and contributes to open-source testing frameworks.</p>
+                        
+
+
+                    </div>
+                </div>
+                
+            </div>
+            
+
+            <p class="detail__back"><a href="/events" class="text-link">← All events</a></p>
+        </article>
+    </div>
+</section>
+
+
+    </main>
+    
+<footer class="site-footer">
+    <div class="container site-footer__grid">
+        <div class="site-footer__brand">
+            <a href="/" class="brand brand--light">
+                <img src="/static/images/gopher-head.svg?v=98d18e3f" alt="" class="brand__mark" width="40" height="40">
+                <span class="brand__text"><strong>Golang</strong> Birmingham</span>
+            </a>
+            <p>The Go community for Birmingham and the West Midlands. Free to attend, open to everyone.</p>
+            <a href="https://www.meetup.com/golang-birmingham/" class="button button--light button--small" target="_blank" rel="noopener">
+                Join on Meetup <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+            </a>
+        </div>
+        <nav aria-label="Community">
+            <h2 class="site-footer__heading">Community</h2>
+            <ul>
+                <li><a href="https://www.meetup.com/golang-birmingham/" target="_blank" rel="noopener">Events</a></li>
+                <li><a href="/speaking">Speak at a meetup</a></li>
+                <li><a href="/sponsors">Sponsor us</a></li>
+                <li><a href="/organisers">Organisers</a></li>
+            </ul>
+        </nav>
+        <nav aria-label="Information">
+            <h2 class="site-footer__heading">Information</h2>
+            <ul>
+                <li><a href="/code-of-conduct">Code of Conduct</a></li>
+                <li><a href="/privacy">Privacy</a></li>
+                <li><a href="/#contact">Contact us</a></li>
+                <li><a href="https://go.dev" target="_blank" rel="noopener">go.dev</a></li>
+            </ul>
+        </nav>
+        <nav aria-label="Social">
+            <h2 class="site-footer__heading">Connect</h2>
+            <ul>
+                <li><a href="https://www.meetup.com/golang-birmingham/" target="_blank" rel="noopener">Meetup</a></li><li><a href="https://www.linkedin.com/company/111616634/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://x.com/GolangBrum" target="_blank" rel="noopener">X</a></li><li><a href="https://github.com/iclectic/Golang-Birmingham-Website" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="mailto:contact@golangbirmingham.com">Email</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="container site-footer__legal">
+        <p>&copy; 2026 Golang Birmingham. An independent community group, not affiliated with Google.</p>
+        <p>The Go gopher was designed by <a href="https://reneefrench.blogspot.com/" target="_blank" rel="noopener">Renée French</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>
+    </div>
+</footer>
+
+    <script src="/static/js/main.js?v=ff312ad3" defer></script>
+</body>
+</html>

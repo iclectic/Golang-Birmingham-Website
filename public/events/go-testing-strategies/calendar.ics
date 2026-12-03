@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Golang Birmingham//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:go-testing-strategies@golangbirmingham.com
+DTSTAMP:20261203T121958Z
+DTSTART:20260618T173000Z
+DTEND:20260618T193000Z
+SUMMARY:Effective Testing Strategies for Go Applications
+DESCRIPTION:Table-driven tests\, fuzzing\, golden files and testcontainers:
+  a practical tour of testing real-world Go services.\n\nSpeakers:\n- Alex 
+ Rodriguez (Senior QA Engineer)\, QualityFirst Solutions\n\nhttps://golangb
+ irmingham.com/events/go-testing-strategies
+LOCATION:Birmingham Tech Campus\, Colmore Row\, Birmingham B3 2BJ
+URL:https://golangbirmingham.com/events/go-testing-strategies
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

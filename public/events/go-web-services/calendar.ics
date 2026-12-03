@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Golang Birmingham//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:go-web-services@golangbirmingham.com
+DTSTAMP:20261203T121958Z
+DTSTART:20260820T173000Z
+DTEND:20260820T193000Z
+SUMMARY:Building RESTful Web Services with Go
+DESCRIPTION:From net/http's new routing patterns to production-ready middle
+ ware: building APIs with just the standard library.\n\nSpeakers:\n- Emma W
+ ilson (Backend Developer)\, FinTech Innovations\n\nhttps://golangbirmingha
+ m.com/events/go-web-services
+LOCATION:Digital Birmingham Hub\, Innovation Birmingham Campus\, Holt Stree
+ t\, Birmingham B7 4BP
+URL:https://golangbirmingham.com/events/go-web-services
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

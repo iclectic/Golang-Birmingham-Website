@@ -118,7 +118,29 @@ web/                 templates and static assets, embedded with go:embed
 - **SEO**: canonical URLs, Open Graph/Twitter cards, `Organization` and `Event` structured data, sitemap.
 - **Accessibility**: semantic HTML, skip link, visible focus styles, reduced-motion support, and a mobile menu that works without JavaScript.
 
-## Deploying
+## Deploying on Hostinger
+
+Hostinger's Git import needs a `package.json` at the repository root. This repository includes one. `server.js` serves the pages in `public/`, which is a static copy of the site.
+
+In hPanel, open Websites, choose Add website, then Push your code, we host it, and select this repository. Hostinger should detect Express. If it asks you to confirm the settings, use:
+
+| Field | Value |
+| --- | --- |
+| Application type | Express |
+| Entry file | `server.js` |
+| Branch | `main` |
+| Build script | `build` |
+| Output directory | leave empty |
+
+`public/` is what gets published. After changing content under `content/`, regenerate it and commit the result:
+
+```bash
+make export
+```
+
+That command uses `https://golangbirmingham.com` as the public address. Set `BASE_URL` first if the site will be served from somewhere else, then run `make export` again.
+
+## Deploying with Docker
 
 ```bash
 docker build -t golang-birmingham-website .
