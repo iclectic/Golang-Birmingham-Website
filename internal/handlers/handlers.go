@@ -146,6 +146,7 @@ func (h *Handlers) Speaking(w http.ResponseWriter, r *http.Request) {
 	for _, s := range h.content.Speakers {
 		p.Speakers = append(p.Speakers, SpeakerProfile{Speaker: s, Events: h.content.EventsBySpeaker(s.Slug)})
 	}
+	p.Team = h.content.Team
 	h.render(w, r, http.StatusOK, "speaking", p)
 }
 
