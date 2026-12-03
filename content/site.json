@@ -13,7 +13,8 @@
   },
   "social_links": [
     { "name": "Meetup", "url": "https://www.meetup.com/golang-birmingham/", "icon": "meetup" },
-    { "name": "LinkedIn", "url": "https://www.linkedin.com/company/golang-birmingham", "icon": "linkedin" },
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/company/111616634/", "icon": "linkedin" },
+    { "name": "X", "url": "https://x.com/GolangBrum", "icon": "x" },
     { "name": "GitHub", "url": "https://github.com/iclectic/Golang-Birmingham-Website", "icon": "github" }
   ]
 }

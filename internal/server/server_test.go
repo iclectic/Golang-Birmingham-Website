@@ -57,7 +57,7 @@ func TestPages(t *testing.T) {
 		status int
 		want   []string
 	}{
-		{"/", 200, []string{"Where Birmingham builds with", "£0", "to attend, always", "Join us on Meetup", "See what's coming up on Meetup", "https://docs.google.com/forms/d/1IdHKNp5LGNEVjEOnTC1W-o-z35waxhJzjS2J_yIfLDA/viewform", "mailto:contact@golangbirmingham.com", "/static/images/sponsors/bluetel.png", `id="contact"`}},
+		{"/", 200, []string{"Where Birmingham builds with", "£0", "to attend, always", "Join us on Meetup", "See what's coming up on Meetup", "https://docs.google.com/forms/d/1IdHKNp5LGNEVjEOnTC1W-o-z35waxhJzjS2J_yIfLDA/viewform", "mailto:contact@golangbirmingham.com", "https://www.linkedin.com/company/111616634/", "https://x.com/GolangBrum", "/static/images/sponsors/bluetel.png", `id="contact"`}},
 		{"/events/go-microservices-workshop", 200, []string{"Upcoming event", "RSVP on Meetup", "Sarah Chen", "/events/go-microservices-workshop/calendar.ics", `"@type":"Event"`, "<li>Packaging and deploying with containers</li>"}},
 		{"/events/go-concurrency-patterns", 200, []string{"Past event", "Mike Johnson"}},
 		{"/speaking", 200, []string{"Speak at Golang Birmingham", "Lightning talk", "Mike Johnson", "https://docs.google.com/forms/d/1IdHKNp5LGNEVjEOnTC1W-o-z35waxhJzjS2J_yIfLDA/viewform", "mailto:contact@golangbirmingham.com"}},
@@ -86,7 +86,7 @@ func TestPages(t *testing.T) {
 				t.Error("page links to removed gallery")
 			}
 			if tt.path == "/" {
-				for _, gone := range []string{"Catch up on past meetups", "150+", "meetups held", "speakers hosted", `href="/events"`} {
+				for _, gone := range []string{"Catch up on past meetups", "150+", "meetups held", "speakers hosted", `href="/events"`, "/admin/dashboard"} {
 					if strings.Contains(body, gone) {
 						t.Errorf("homepage still contains %q", gone)
 					}
