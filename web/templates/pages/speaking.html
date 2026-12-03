@@ -88,28 +88,4 @@
     </div>
 </section>
 {{end}}
-
-{{if .Speakers}}
-<section class="section section--tint" aria-labelledby="speakers-heading">
-    <div class="container">
-        <div class="section__header">
-            <p class="eyebrow">Past speakers</p>
-            <h2 class="section__title" id="speakers-heading">Thank you to everyone who has spoken</h2>
-        </div>
-        <div class="grid grid--2">
-            {{range .Speakers}}
-            <article class="person person--row card">
-                {{template "avatar" .}}
-                <div>
-                    <h3 class="person__name">{{.Name}}</h3>
-                    <p class="person__role">{{.Role}}{{if .Organisation}}, {{.Organisation}}{{end}}</p>
-                    {{if .Events}}<ul class="person__talks">{{range .Events}}<li><a href="/events/{{.Slug}}">{{.Title}}</a> <span class="muted">· {{date .StartTime "Jan 2006"}}</span></li>{{end}}</ul>{{end}}
-                    {{template "profile-links" .}}
-                </div>
-            </article>
-            {{end}}
-        </div>
-    </div>
-</section>
-{{end}}
 {{end}}

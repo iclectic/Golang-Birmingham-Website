@@ -12,7 +12,7 @@ It's a small, fast, server-rendered Go application with no JavaScript framework,
 | `/events` | Upcoming and past events |
 | `/events/{slug}` | Event details, venue/maps link, speakers, RSVP, recording and slides |
 | `/events/{slug}/calendar.ics` | "Add to calendar" download |
-| `/speaking` | Talk formats, ideas, how we support speakers, past speakers |
+| `/speaking` | Talk formats, ideas, how we support speakers, and the organisers |
 | `/sponsors` | Current sponsors and ways to support the group |
 | `/organisers` | The organising team |
 | `/code-of-conduct` | Code of Conduct and how to report a problem |

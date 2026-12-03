@@ -48,18 +48,11 @@ type Page struct {
 	Past          []domain.Event
 	Event         *domain.Event
 	EventIsPast   bool
-	Speakers      []SpeakerProfile
 	Team          []domain.TeamMember
 	Sponsors      []domain.Sponsor
 	SponsorGroups []domain.SponsorGroup
 
 	StructuredData template.JS
-}
-
-// SpeakerProfile is a speaker together with the events they spoke at.
-type SpeakerProfile struct {
-	domain.Speaker
-	Events []domain.Event
 }
 
 func (h *Handlers) page(r *http.Request, active, title, description string) Page {
@@ -139,13 +132,10 @@ func (h *Handlers) EventCalendar(w http.ResponseWriter, r *http.Request) {
 	_, _ = w.Write(calendar.GenerateICS(event, h.cfg.BaseURL, h.now()))
 }
 
-// Speaking explains how to give a talk and lists past speakers.
+// Speaking explains how to give a talk.
 func (h *Handlers) Speaking(w http.ResponseWriter, r *http.Request) {
 	p := h.page(r, "speaking", "Speak at "+h.content.Site.Title,
 		"Share what you've learned with Birmingham's Go community. First-time speakers are very welcome.")
-	for _, s := range h.content.Speakers {
-		p.Speakers = append(p.Speakers, SpeakerProfile{Speaker: s, Events: h.content.EventsBySpeaker(s.Slug)})
-	}
 	p.Team = h.content.Team
 	h.render(w, r, http.StatusOK, "speaking", p)
 }
