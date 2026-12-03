@@ -57,13 +57,12 @@ func TestPages(t *testing.T) {
 		status int
 		want   []string
 	}{
-		{"/", 200, []string{"Where Birmingham builds with", "Next meetup", "Building Microservices with Go", "Join us on Meetup", `id="contact"`}},
-		{"/events", 200, []string{"Upcoming", "New Year Lightning Talks", "Past events", "Advanced Concurrency Patterns in Go"}},
+		{"/", 200, []string{"Where Birmingham builds with", "£0", "to attend, always", "Join us on Meetup", "See what's coming up on Meetup", "https://docs.google.com/forms/d/1IdHKNp5LGNEVjEOnTC1W-o-z35waxhJzjS2J_yIfLDA/viewform", "mailto:ibimbraide@gmail.com", "/static/images/sponsors/bluetel.png", `id="contact"`}},
 		{"/events/go-microservices-workshop", 200, []string{"Upcoming event", "RSVP on Meetup", "Sarah Chen", "/events/go-microservices-workshop/calendar.ics", `"@type":"Event"`, "<li>Packaging and deploying with containers</li>"}},
 		{"/events/go-concurrency-patterns", 200, []string{"Past event", "Mike Johnson"}},
-		{"/speaking", 200, []string{"Speak at Golang Birmingham", "Lightning talk", "Mike Johnson"}},
-		{"/sponsors", 200, []string{"Venue Partners", "Birmingham Tech Hub", "Become a sponsor"}},
-		{"/organisers", 200, []string{"Ibim Braide"}},
+		{"/speaking", 200, []string{"Speak at Golang Birmingham", "Lightning talk", "Mike Johnson", "https://docs.google.com/forms/d/1IdHKNp5LGNEVjEOnTC1W-o-z35waxhJzjS2J_yIfLDA/viewform", "mailto:ibimbraide@gmail.com"}},
+		{"/sponsors", 200, []string{"Venue and food partners", "Bluetel Solutions", "https://www.bluetel.co.uk/", "/static/images/sponsors/bluetel.png", "Speaker travel", "mailto:ibimbraide@gmail.com?subject=Sponsoring%20Golang%20Birmingham"}},
+		{"/organisers", 200, []string{"Ibim Braide", "Organiser", "Software Developer", "https://www.linkedin.com/in/ibim-braide/", "https://github.com/iclectic", "Ebuka Adimekwe", "Software Engineer | Power BI Developer", "https://www.linkedin.com/in/eadimekwe/", "Oluwabukunmi Rufus", "Software Engineer | Power Platform Developer", "https://www.linkedin.com/in/oluwabukunmi-rufus-761015256/"}},
 		{"/code-of-conduct", 200, []string{"Reporting a problem", "go.dev/conduct"}},
 		{"/privacy", 200, []string{"doesn't use cookies"}},
 		{"/does-not-exist", 404, []string{"This page has wandered off"}},
@@ -86,6 +85,27 @@ func TestPages(t *testing.T) {
 			if strings.Contains(body, "/gallery") {
 				t.Error("page links to removed gallery")
 			}
+			if tt.path == "/" {
+				for _, gone := range []string{"Catch up on past meetups", "150+", "meetups held", "speakers hosted", `href="/events"`} {
+					if strings.Contains(body, gone) {
+						t.Errorf("homepage still contains %q", gone)
+					}
+				}
+			}
+			if tt.path == "/sponsors" {
+				for _, gone := range []string{"Host a meetup", "Food &amp; drink", ">Recording<"} {
+					if strings.Contains(body, gone) {
+						t.Errorf("sponsors page still contains %q", gone)
+					}
+				}
+			}
+			if tt.path == "/organisers" {
+				for _, gone := range []string{"Founder", "give Go developers", "Priya Patel", "James Thompson"} {
+					if strings.Contains(body, gone) {
+						t.Errorf("organisers page still contains %q", gone)
+					}
+				}
+			}
 		})
 	}
 }
@@ -106,6 +126,7 @@ func TestRedirects(t *testing.T) {
 		"/team":     "/organisers",
 		"/speakers": "/speaking",
 		"/contact":  "/#contact",
+		"/events":   "https://www.meetup.com/golang-birmingham/",
 		"/meetup":   "https://www.meetup.com/golang-birmingham/",
 		"/gallery":  "https://www.meetup.com/golang-birmingham/",
 	} {
@@ -129,7 +150,7 @@ func TestCalendarDownload(t *testing.T) {
 func TestSitemapRobotsHealth(t *testing.T) {
 	srv := newServer(t)
 	_, sitemap := get(t, srv, "/sitemap.xml")
-	for _, w := range []string{"https://golangbirmingham.test/sponsors", "https://golangbirmingham.test/events/go-web-services"} {
+	for _, w := range []string{"https://golangbirmingham.test/sponsors", "https://golangbirmingham.test/organisers"} {
 		if !strings.Contains(sitemap, w) {
 			t.Errorf("sitemap missing %s", w)
 		}

@@ -204,9 +204,9 @@ func (h *Handlers) Robots(w http.ResponseWriter, r *http.Request) {
 }
 
 // StaticPaths are the sitemap entries for non-event pages.
-var StaticPaths = []string{"/", "/events", "/speaking", "/sponsors", "/organisers", "/code-of-conduct", "/privacy"}
+var StaticPaths = []string{"/", "/speaking", "/sponsors", "/organisers", "/code-of-conduct", "/privacy"}
 
-// Sitemap serves sitemap.xml, including every event page.
+// Sitemap serves sitemap.xml for the public pages. Event listings stay off it while Events sends visitors to Meetup.
 func (h *Handlers) Sitemap(w http.ResponseWriter, r *http.Request) {
 	type url struct {
 		Loc     string `xml:"loc"`
@@ -220,9 +220,6 @@ func (h *Handlers) Sitemap(w http.ResponseWriter, r *http.Request) {
 	set := urlset{XMLNS: "http://www.sitemaps.org/schemas/sitemap/0.9"}
 	for _, p := range StaticPaths {
 		set.URLs = append(set.URLs, url{Loc: h.cfg.BaseURL + p})
-	}
-	for _, e := range h.content.Events {
-		set.URLs = append(set.URLs, url{Loc: h.cfg.BaseURL + "/events/" + e.Slug, LastMod: e.StartTime.Format("2006-01-02")})
 	}
 	w.Header().Set("Content-Type", "application/xml; charset=utf-8")
 	_, _ = w.Write([]byte(xml.Header))

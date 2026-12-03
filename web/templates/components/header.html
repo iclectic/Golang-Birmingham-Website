@@ -1,5 +1,5 @@
 {{define "nav-links"}}
-<li><a href="/events" class="nav__link"{{if eq .Active "events"}} aria-current="page"{{end}}>Events</a></li>
+<li><a href="{{.Site.MeetupURL}}" class="nav__link" target="_blank" rel="noopener">Events {{template "icon-external"}}</a></li>
 <li><a href="/speaking" class="nav__link"{{if eq .Active "speaking"}} aria-current="page"{{end}}>Speaking</a></li>
 <li><a href="/sponsors" class="nav__link"{{if eq .Active "sponsors"}} aria-current="page"{{end}}>Sponsors</a></li>
 <li><a href="/organisers" class="nav__link"{{if eq .Active "organisers"}} aria-current="page"{{end}}>Organisers</a></li>

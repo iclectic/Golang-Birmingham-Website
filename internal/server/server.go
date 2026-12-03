@@ -47,7 +47,7 @@ func Handler(opts Options) (http.Handler, error) {
 	mux.HandleFunc("GET /sitemap.xml", h.Sitemap)
 
 	mux.HandleFunc("GET /{$}", h.Home)
-	mux.HandleFunc("GET /events", h.Events)
+	mux.HandleFunc("GET /events", h.Meetup)
 	mux.HandleFunc("GET /events/{slug}", h.EventDetail)
 	mux.HandleFunc("GET /events/{slug}/calendar.ics", h.EventCalendar)
 	mux.HandleFunc("GET /speaking", h.Speaking)

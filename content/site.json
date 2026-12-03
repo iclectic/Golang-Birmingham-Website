@@ -3,8 +3,8 @@
   "tagline": "The Go community for Birmingham and the West Midlands",
   "description": "Golang Birmingham is a free, friendly meetup for anyone interested in the Go programming language. Talks, workshops, food and good conversation in the heart of Birmingham.",
   "meetup_url": "https://www.meetup.com/golang-birmingham/",
-  "speaker_form_url": "https://www.meetup.com/golang-birmingham/",
-  "contact_email": "hello@golangbirmingham.com",
+  "speaker_form_url": "https://docs.google.com/forms/d/1IdHKNp5LGNEVjEOnTC1W-o-z35waxhJzjS2J_yIfLDA/viewform",
+  "contact_email": "ibimbraide@gmail.com",
   "conduct_email": "conduct@golangbirmingham.com",
   "stats": {
     "members": 150,
