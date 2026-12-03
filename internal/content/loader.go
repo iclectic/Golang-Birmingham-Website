@@ -180,20 +180,6 @@ func (c *Content) EventBySlug(slug string) (domain.Event, bool) {
 	return domain.Event{}, false
 }
 
-// EventsBySpeaker returns the events a speaker has presented at, most recent first.
-func (c *Content) EventsBySpeaker(slug string) []domain.Event {
-	var out []domain.Event
-	for i := len(c.Events) - 1; i >= 0; i-- {
-		for _, s := range c.Events[i].Speakers {
-			if s.Slug == slug {
-				out = append(out, c.Events[i])
-				break
-			}
-		}
-	}
-	return out
-}
-
 // SponsorGroups groups sponsors by category, in order of first appearance.
 func (c *Content) SponsorGroups() []domain.SponsorGroup {
 	var groups []domain.SponsorGroup

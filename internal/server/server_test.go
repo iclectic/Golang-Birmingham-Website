@@ -60,7 +60,7 @@ func TestPages(t *testing.T) {
 		{"/", 200, []string{"Where Birmingham builds with", "£0", "to attend, always", "Join us on Meetup", "See what's coming up on Meetup", "https://docs.google.com/forms/d/1IdHKNp5LGNEVjEOnTC1W-o-z35waxhJzjS2J_yIfLDA/viewform", "mailto:contact@golangbirmingham.com", "https://www.linkedin.com/company/111616634/", "https://x.com/GolangBrum", "/static/images/sponsors/bluetel.png", `id="contact"`}},
 		{"/events/go-microservices-workshop", 200, []string{"Upcoming event", "RSVP on Meetup", "Sarah Chen", "/events/go-microservices-workshop/calendar.ics", `"@type":"Event"`, "<li>Packaging and deploying with containers</li>"}},
 		{"/events/go-concurrency-patterns", 200, []string{"Past event", "Mike Johnson"}},
-		{"/speaking", 200, []string{"Speak at Golang Birmingham", "Lightning talk", "Mike Johnson", "The people you'll be speaking with", "/static/images/team/ibim-braide.png", "/static/images/team/ebuka-adimekwe.png", "/static/images/team/oluwabukunmi-rufus.png", "https://docs.google.com/forms/d/1IdHKNp5LGNEVjEOnTC1W-o-z35waxhJzjS2J_yIfLDA/viewform", "mailto:contact@golangbirmingham.com"}},
+		{"/speaking", 200, []string{"Speak at Golang Birmingham", "Lightning talk", "The people you'll be speaking with", "/static/images/team/ibim-braide.png", "/static/images/team/ebuka-adimekwe.png", "/static/images/team/oluwabukunmi-rufus.png", "https://docs.google.com/forms/d/1IdHKNp5LGNEVjEOnTC1W-o-z35waxhJzjS2J_yIfLDA/viewform", "mailto:contact@golangbirmingham.com"}},
 		{"/sponsors", 200, []string{"Venue and food partners", "Bluetel Solutions", "https://www.bluetel.co.uk/", "/static/images/sponsors/bluetel.png", "Speaker travel", "mailto:contact@golangbirmingham.com?subject=Sponsoring%20Golang%20Birmingham"}},
 		{"/organisers", 200, []string{"Ibim Braide", "Organiser", "Software Developer", "/static/images/team/ibim-braide.png", "https://www.linkedin.com/in/ibim-braide/", "https://github.com/iclectic", "Ebuka Adimekwe", "Co-organiser", "Software Engineer | Power BI Developer", "/static/images/team/ebuka-adimekwe.png", "https://www.linkedin.com/in/eadimekwe/", "Oluwabukunmi Rufus", "Co-organiser", "Software Engineer | Power Platform Developer", "/static/images/team/oluwabukunmi-rufus.png", "https://www.linkedin.com/in/oluwabukunmi-rufus-761015256/"}},
 		{"/code-of-conduct", 200, []string{"Reporting a problem", "go.dev/conduct"}},
@@ -96,6 +96,13 @@ func TestPages(t *testing.T) {
 				for _, gone := range []string{"Host a meetup", "Food &amp; drink", ">Recording<"} {
 					if strings.Contains(body, gone) {
 						t.Errorf("sponsors page still contains %q", gone)
+					}
+				}
+			}
+			if tt.path == "/speaking" {
+				for _, gone := range []string{"Past speakers", "Thank you to everyone who has spoken", "Alex Rodriguez", "Emma Wilson", "Mike Johnson", "Sarah Chen"} {
+					if strings.Contains(body, gone) {
+						t.Errorf("speaking page still contains %q", gone)
 					}
 				}
 			}
