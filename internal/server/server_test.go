@@ -57,11 +57,11 @@ func TestPages(t *testing.T) {
 		status int
 		want   []string
 	}{
-		{"/", 200, []string{"Where Birmingham builds with", "£0", "to attend, always", "Join us on Meetup", "See what's coming up on Meetup", "https://docs.google.com/forms/d/1IdHKNp5LGNEVjEOnTC1W-o-z35waxhJzjS2J_yIfLDA/viewform", "mailto:ibimbraide@gmail.com", "/static/images/sponsors/bluetel.png", `id="contact"`}},
+		{"/", 200, []string{"Where Birmingham builds with", "£0", "to attend, always", "Join us on Meetup", "See what's coming up on Meetup", "https://docs.google.com/forms/d/1IdHKNp5LGNEVjEOnTC1W-o-z35waxhJzjS2J_yIfLDA/viewform", "mailto:contact@golangbirmingham.com", "/static/images/sponsors/bluetel.png", `id="contact"`}},
 		{"/events/go-microservices-workshop", 200, []string{"Upcoming event", "RSVP on Meetup", "Sarah Chen", "/events/go-microservices-workshop/calendar.ics", `"@type":"Event"`, "<li>Packaging and deploying with containers</li>"}},
 		{"/events/go-concurrency-patterns", 200, []string{"Past event", "Mike Johnson"}},
-		{"/speaking", 200, []string{"Speak at Golang Birmingham", "Lightning talk", "Mike Johnson", "https://docs.google.com/forms/d/1IdHKNp5LGNEVjEOnTC1W-o-z35waxhJzjS2J_yIfLDA/viewform", "mailto:ibimbraide@gmail.com"}},
-		{"/sponsors", 200, []string{"Venue and food partners", "Bluetel Solutions", "https://www.bluetel.co.uk/", "/static/images/sponsors/bluetel.png", "Speaker travel", "mailto:ibimbraide@gmail.com?subject=Sponsoring%20Golang%20Birmingham"}},
+		{"/speaking", 200, []string{"Speak at Golang Birmingham", "Lightning talk", "Mike Johnson", "https://docs.google.com/forms/d/1IdHKNp5LGNEVjEOnTC1W-o-z35waxhJzjS2J_yIfLDA/viewform", "mailto:contact@golangbirmingham.com"}},
+		{"/sponsors", 200, []string{"Venue and food partners", "Bluetel Solutions", "https://www.bluetel.co.uk/", "/static/images/sponsors/bluetel.png", "Speaker travel", "mailto:contact@golangbirmingham.com?subject=Sponsoring%20Golang%20Birmingham"}},
 		{"/organisers", 200, []string{"Ibim Braide", "Organiser", "Software Developer", "https://www.linkedin.com/in/ibim-braide/", "https://github.com/iclectic", "Ebuka Adimekwe", "Software Engineer | Power BI Developer", "https://www.linkedin.com/in/eadimekwe/", "Oluwabukunmi Rufus", "Software Engineer | Power Platform Developer", "https://www.linkedin.com/in/oluwabukunmi-rufus-761015256/"}},
 		{"/code-of-conduct", 200, []string{"Reporting a problem", "go.dev/conduct"}},
 		{"/privacy", 200, []string{"doesn't use cookies"}},
