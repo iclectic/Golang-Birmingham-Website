@@ -67,6 +67,28 @@
     </div>
 </section>
 
+{{if .Team}}
+<section class="section" aria-labelledby="speaking-team-heading">
+    <div class="container">
+        <div class="section__header">
+            <p class="eyebrow">Organisers</p>
+            <h2 class="section__title" id="speaking-team-heading">The people you'll be speaking with</h2>
+        </div>
+        <div class="grid grid--3">
+            {{range .Team}}
+            <article class="card person">
+                {{template "avatar" .}}
+                <h2 class="person__name">{{.Name}}</h2>
+                <p class="person__role">{{.Role}}</p>
+                {{if .Biography}}<p class="card__text">{{.Biography}}</p>{{end}}
+                {{template "profile-links" .}}
+            </article>
+            {{end}}
+        </div>
+    </div>
+</section>
+{{end}}
+
 {{if .Speakers}}
 <section class="section section--tint" aria-labelledby="speakers-heading">
     <div class="container">

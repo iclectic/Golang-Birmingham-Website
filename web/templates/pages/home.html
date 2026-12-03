@@ -8,7 +8,7 @@
             <p class="hero__lead">{{.Site.Description}}</p>
             <div class="hero__actions">
                 <a href="{{.Site.MeetupURL}}" class="button button--primary button--large" target="_blank" rel="noopener">Join us on Meetup {{template "icon-external"}}</a>
-                <a href="/events" class="button button--secondary button--large">Upcoming events</a>
+                <a href="{{.Site.MeetupURL}}" class="button button--secondary button--large" target="_blank" rel="noopener">Upcoming events {{template "icon-external"}}</a>
             </div>
             <ul class="hero__facts">
                 <li>Free to attend</li>
@@ -34,33 +34,16 @@
 
 <section class="section section--overlap" aria-labelledby="next-heading">
     <div class="container">
-        {{with .NextEvent}}
-        <article class="next-event">
-            {{template "date-badge" .}}
-            <div class="next-event__body">
-                <p class="eyebrow" id="next-heading">Next meetup</p>
-                <h2 class="next-event__title"><a href="/events/{{.Slug}}">{{.Title}}</a></h2>
-                {{template "event-meta" .}}
-                <p>{{.Summary}}</p>
-            </div>
-            <div class="next-event__actions">
-                {{if .RegistrationURL}}<a href="{{.RegistrationURL}}" class="button button--primary" target="_blank" rel="noopener">RSVP on Meetup {{template "icon-external"}}</a>{{end}}
-                <a href="/events/{{.Slug}}" class="button button--secondary">Event details</a>
-                <a href="/events/{{.Slug}}/calendar.ics" class="text-link">{{template "icon-calendar"}} Add to calendar</a>
-            </div>
-        </article>
-        {{else}}
         <article class="next-event next-event--empty">
             <div class="next-event__body">
                 <p class="eyebrow" id="next-heading">Next meetup</p>
-                <h2 class="next-event__title">Our next meetup is being planned</h2>
-                <p>Join the group on Meetup to hear about it first. We usually announce events three to four weeks ahead.</p>
+                <h2 class="next-event__title">See what's coming up on Meetup</h2>
+                <p>Dates, venues and RSVPs live on our Meetup page, so you always see the real lineup.</p>
             </div>
             <div class="next-event__actions">
-                <a href="{{$.Site.MeetupURL}}" class="button button--primary" target="_blank" rel="noopener">Follow on Meetup {{template "icon-external"}}</a>
+                <a href="{{.Site.MeetupURL}}" class="button button--primary" target="_blank" rel="noopener">Events on Meetup {{template "icon-external"}}</a>
             </div>
         </article>
-        {{end}}
     </div>
 </section>
 
@@ -91,31 +74,12 @@
     </div>
 </section>
 
-<section class="stats" aria-label="Community in numbers">
-    <div class="container stats__grid">
-        <div class="stat"><span class="stat__value">{{.Site.Stats.Members}}+</span><span class="stat__label">members</span></div>
-        <div class="stat"><span class="stat__value">{{.Site.Stats.Events}}</span><span class="stat__label">meetups held</span></div>
-        <div class="stat"><span class="stat__value">{{.Site.Stats.Speakers}}</span><span class="stat__label">speakers hosted</span></div>
-        <div class="stat"><span class="stat__value">£0</span><span class="stat__label">to attend, always</span></div>
+<section class="free-banner" aria-label="Free to attend">
+    <div class="container free-banner__inner">
+        <img src="{{asset "images/gopher.svg"}}" alt="" class="free-banner__gopher" width="150" height="174">
+        <p class="free-banner__copy"><span class="free-banner__price">£0</span><span class="free-banner__label">to attend, always</span></p>
     </div>
 </section>
-
-{{if .Past}}
-<section class="section" aria-labelledby="recent-heading">
-    <div class="container">
-        <div class="section__header section__header--split">
-            <div>
-                <p class="eyebrow">Recently</p>
-                <h2 class="section__title" id="recent-heading">Catch up on past meetups</h2>
-            </div>
-            <a href="/events" class="text-link">All events {{template "icon-arrow"}}</a>
-        </div>
-        <div class="grid grid--3">
-            {{range .Past}}{{template "past-card" .}}{{end}}
-        </div>
-    </div>
-</section>
-{{end}}
 
 <section class="section section--tint" aria-labelledby="learn-heading">
     <div class="container">
@@ -141,7 +105,7 @@
                 <p>We're always looking for speakers, from first-timers to seasoned pros. Lightning talk, deep dive or workshop: we'll help you shape it.</p>
             </div>
             <div class="cta-band__actions">
-                <a href="/speaking" class="button button--light button--large">Speak at a meetup</a>
+                <a href="{{.Site.SpeakerFormURL}}" class="button button--light button--large" target="_blank" rel="noopener">Speak at a meetup {{template "icon-external"}}</a>
             </div>
         </div>
     </div>
